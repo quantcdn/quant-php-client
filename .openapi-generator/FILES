@@ -616,6 +616,7 @@ docs/Model/V2RuleAuthFunctionRequest.md
 docs/Model/V2RuleAuthRequest.md
 docs/Model/V2RuleBotChallenge.md
 docs/Model/V2RuleBotChallengeAction.md
+docs/Model/V2RuleBotChallengeActionRobotChallengeVerifiedBots.md
 docs/Model/V2RuleBotChallengeRequest.md
 docs/Model/V2RuleContentFilter.md
 docs/Model/V2RuleContentFilterAction.md
@@ -1288,6 +1289,7 @@ src/Model/V2RuleAuthFunctionRequest.php
 src/Model/V2RuleAuthRequest.php
 src/Model/V2RuleBotChallenge.php
 src/Model/V2RuleBotChallengeAction.php
+src/Model/V2RuleBotChallengeActionRobotChallengeVerifiedBots.php
 src/Model/V2RuleBotChallengeRequest.php
 src/Model/V2RuleContentFilter.php
 src/Model/V2RuleContentFilterAction.php
