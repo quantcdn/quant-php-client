@@ -17,6 +17,8 @@ headersCreate($organization, $project, $v2_custom_header_request): array<string,
 
 Create or update custom headers
 
+Replaces the custom headers of the project. On a project that Security > CSP manages, the CSP header names in the request are ignored and their stored values stay; the response header X-Quant-Warning then names them. The status is still 200.
+
 ### Example
 
 ```php
