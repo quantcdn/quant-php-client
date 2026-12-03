@@ -213,6 +213,12 @@ Class | Method | HTTP request | Description
 *AIVectorDatabaseApi* | [**queryVectorCollection**](docs/Api/AIVectorDatabaseApi.md#queryvectorcollection) | **POST** /api/v3/organizations/{organisation}/ai/vector-db/collections/{collectionId}/query | Semantic Search Query
 *AIVectorDatabaseApi* | [**uploadVectorDocuments**](docs/Api/AIVectorDatabaseApi.md#uploadvectordocuments) | **POST** /api/v3/organizations/{organisation}/ai/vector-db/collections/{collectionId}/documents | Upload Documents to Collection
 *AlertChannelsApi* | [**alertChannelsList**](docs/Api/AlertChannelsApi.md#alertchannelslist) | **GET** /api/v3/organizations/{organisation}/projects/{project}/alert-channels | List the organisation&#39;s alert channels
+*ApplicationDatabaseApi* | [**deleteApplicationDatabase**](docs/Api/ApplicationDatabaseApi.md#deleteapplicationdatabase) | **DELETE** /api/v3/organizations/{organisation}/applications/{application}/database/{instanceId} | Delete a database of an application
+*ApplicationDatabaseApi* | [**getApplicationDatabase**](docs/Api/ApplicationDatabaseApi.md#getapplicationdatabase) | **GET** /api/v3/organizations/{organisation}/applications/{application}/database/{instanceId} | Get one database of an application
+*ApplicationDatabaseApi* | [**getApplicationDatabases**](docs/Api/ApplicationDatabaseApi.md#getapplicationdatabases) | **GET** /api/v3/organizations/{organisation}/applications/{application}/database | Get the databases of an application
+*ApplicationDatabaseApi* | [**promoteApplicationDatabase**](docs/Api/ApplicationDatabaseApi.md#promoteapplicationdatabase) | **POST** /api/v3/organizations/{organisation}/applications/{application}/database/{instanceId}/promote | Make a database the database of an application
+*ApplicationDatabaseApi* | [**provisionApplicationDatabase**](docs/Api/ApplicationDatabaseApi.md#provisionapplicationdatabase) | **POST** /api/v3/organizations/{organisation}/applications/{application}/database | Add a database to an application
+*ApplicationDatabaseApi* | [**resizeApplicationDatabase**](docs/Api/ApplicationDatabaseApi.md#resizeapplicationdatabase) | **PATCH** /api/v3/organizations/{organisation}/applications/{application}/database/{instanceId} | Resize a database of an application
 *ApplicationsApi* | [**createApplication**](docs/Api/ApplicationsApi.md#createapplication) | **POST** /api/v3/organizations/{organisation}/applications | Create a new application
 *ApplicationsApi* | [**deleteApplication**](docs/Api/ApplicationsApi.md#deleteapplication) | **DELETE** /api/v3/organizations/{organisation}/applications/{application} | Delete an application
 *ApplicationsApi* | [**getApplication**](docs/Api/ApplicationsApi.md#getapplication) | **GET** /api/v3/organizations/{organisation}/applications/{application} | Get a single application
@@ -477,6 +483,10 @@ Class | Method | HTTP request | Description
 - [Application](docs/Model/Application.md)
 - [ApplicationCache](docs/Model/ApplicationCache.md)
 - [ApplicationDatabase](docs/Model/ApplicationDatabase.md)
+- [ApplicationDatabaseEnvironmentCredentialsSecretsInner](docs/Model/ApplicationDatabaseEnvironmentCredentialsSecretsInner.md)
+- [ApplicationDatabaseError](docs/Model/ApplicationDatabaseError.md)
+- [ApplicationDatabasePendingModifications](docs/Model/ApplicationDatabasePendingModifications.md)
+- [ApplicationDatabases](docs/Model/ApplicationDatabases.md)
 - [ApplicationDeploymentInformationInner](docs/Model/ApplicationDeploymentInformationInner.md)
 - [ApplicationFilesystem](docs/Model/ApplicationFilesystem.md)
 - [ApplicationImageReference](docs/Model/ApplicationImageReference.md)
@@ -594,6 +604,8 @@ Class | Method | HTTP request | Description
 - [DeleteAIAgent200Response](docs/Model/DeleteAIAgent200Response.md)
 - [DeleteAISession200Response](docs/Model/DeleteAISession200Response.md)
 - [DeleteAgentOverlay200Response](docs/Model/DeleteAgentOverlay200Response.md)
+- [DeleteApplicationDatabaseRequest](docs/Model/DeleteApplicationDatabaseRequest.md)
+- [DeleteApplicationDatabaseResponse](docs/Model/DeleteApplicationDatabaseResponse.md)
 - [DeleteAutoMode200Response](docs/Model/DeleteAutoMode200Response.md)
 - [DeleteBackup200Response](docs/Model/DeleteBackup200Response.md)
 - [DeleteCustomTool200Response](docs/Model/DeleteCustomTool200Response.md)
@@ -768,6 +780,10 @@ Class | Method | HTTP request | Description
 - [PostSlackBotMessageRequest](docs/Model/PostSlackBotMessageRequest.md)
 - [ProjectsDelete409Response](docs/Model/ProjectsDelete409Response.md)
 - [ProjectsDelete503Response](docs/Model/ProjectsDelete503Response.md)
+- [PromoteApplicationDatabaseResponse](docs/Model/PromoteApplicationDatabaseResponse.md)
+- [PromoteApplicationDatabaseResponseRedeployFailedInner](docs/Model/PromoteApplicationDatabaseResponseRedeployFailedInner.md)
+- [ProvisionApplicationDatabaseAccepted](docs/Model/ProvisionApplicationDatabaseAccepted.md)
+- [ProvisionApplicationDatabaseRequest](docs/Model/ProvisionApplicationDatabaseRequest.md)
 - [PurgeCreate200Response](docs/Model/PurgeCreate200Response.md)
 - [PurgeCreateRequest](docs/Model/PurgeCreateRequest.md)
 - [PurgeOrgResource200Response](docs/Model/PurgeOrgResource200Response.md)
@@ -781,6 +797,9 @@ Class | Method | HTTP request | Description
 - [QueryVectorCollection200ResponseResultsInner](docs/Model/QueryVectorCollection200ResponseResultsInner.md)
 - [QueryVectorCollectionRequest](docs/Model/QueryVectorCollectionRequest.md)
 - [QueryVectorCollectionRequestFilter](docs/Model/QueryVectorCollectionRequestFilter.md)
+- [ResizeApplicationDatabaseRequest](docs/Model/ResizeApplicationDatabaseRequest.md)
+- [ResizeApplicationDatabaseResponse](docs/Model/ResizeApplicationDatabaseResponse.md)
+- [ResizeApplicationDatabaseResponseChanges](docs/Model/ResizeApplicationDatabaseResponseChanges.md)
 - [ResourceAttachment](docs/Model/ResourceAttachment.md)
 - [RestoreDatabase202Response](docs/Model/RestoreDatabase202Response.md)
 - [RestoreDatabaseRequest](docs/Model/RestoreDatabaseRequest.md)
@@ -1087,7 +1106,7 @@ vendor/bin/phpunit
 
 This PHP package is automatically generated by the [OpenAPI Generator](https://openapi-generator.tech) project:
 
-- API version: `4.39.0`
-    - Package version: `4.39.0`
+- API version: `4.40.0`
+    - Package version: `4.40.0`
     - Generator version: `7.13.0`
 - Build package: `org.openapitools.codegen.languages.PhpClientCodegen`

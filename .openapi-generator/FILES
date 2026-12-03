@@ -23,6 +23,7 @@ docs/Api/AIToolsApi.md
 docs/Api/AIUsageApi.md
 docs/Api/AIVectorDatabaseApi.md
 docs/Api/AlertChannelsApi.md
+docs/Api/ApplicationDatabaseApi.md
 docs/Api/ApplicationsApi.md
 docs/Api/BackupManagementApi.md
 docs/Api/CDNMetricsApi.md
@@ -83,6 +84,10 @@ docs/Model/AlertChannelSummary.md
 docs/Model/Application.md
 docs/Model/ApplicationCache.md
 docs/Model/ApplicationDatabase.md
+docs/Model/ApplicationDatabaseEnvironmentCredentialsSecretsInner.md
+docs/Model/ApplicationDatabaseError.md
+docs/Model/ApplicationDatabasePendingModifications.md
+docs/Model/ApplicationDatabases.md
 docs/Model/ApplicationDeploymentInformationInner.md
 docs/Model/ApplicationFilesystem.md
 docs/Model/ApplicationImageReference.md
@@ -200,6 +205,8 @@ docs/Model/DecideToolProposalRequest.md
 docs/Model/DeleteAIAgent200Response.md
 docs/Model/DeleteAISession200Response.md
 docs/Model/DeleteAgentOverlay200Response.md
+docs/Model/DeleteApplicationDatabaseRequest.md
+docs/Model/DeleteApplicationDatabaseResponse.md
 docs/Model/DeleteAutoMode200Response.md
 docs/Model/DeleteBackup200Response.md
 docs/Model/DeleteCustomTool200Response.md
@@ -374,6 +381,10 @@ docs/Model/PostSlackBotMessage201Response.md
 docs/Model/PostSlackBotMessageRequest.md
 docs/Model/ProjectsDelete409Response.md
 docs/Model/ProjectsDelete503Response.md
+docs/Model/PromoteApplicationDatabaseResponse.md
+docs/Model/PromoteApplicationDatabaseResponseRedeployFailedInner.md
+docs/Model/ProvisionApplicationDatabaseAccepted.md
+docs/Model/ProvisionApplicationDatabaseRequest.md
 docs/Model/PurgeCreate200Response.md
 docs/Model/PurgeCreateRequest.md
 docs/Model/PurgeOrgResource200Response.md
@@ -387,6 +398,9 @@ docs/Model/QueryVectorCollection200ResponsePagination.md
 docs/Model/QueryVectorCollection200ResponseResultsInner.md
 docs/Model/QueryVectorCollectionRequest.md
 docs/Model/QueryVectorCollectionRequestFilter.md
+docs/Model/ResizeApplicationDatabaseRequest.md
+docs/Model/ResizeApplicationDatabaseResponse.md
+docs/Model/ResizeApplicationDatabaseResponseChanges.md
 docs/Model/ResourceAttachment.md
 docs/Model/RestoreDatabase202Response.md
 docs/Model/RestoreDatabaseRequest.md
@@ -691,6 +705,7 @@ src/Api/AIToolsApi.php
 src/Api/AIUsageApi.php
 src/Api/AIVectorDatabaseApi.php
 src/Api/AlertChannelsApi.php
+src/Api/ApplicationDatabaseApi.php
 src/Api/ApplicationsApi.php
 src/Api/BackupManagementApi.php
 src/Api/CDNMetricsApi.php
@@ -755,6 +770,10 @@ src/Model/AlertChannelSummary.php
 src/Model/Application.php
 src/Model/ApplicationCache.php
 src/Model/ApplicationDatabase.php
+src/Model/ApplicationDatabaseEnvironmentCredentialsSecretsInner.php
+src/Model/ApplicationDatabaseError.php
+src/Model/ApplicationDatabasePendingModifications.php
+src/Model/ApplicationDatabases.php
 src/Model/ApplicationDeploymentInformationInner.php
 src/Model/ApplicationFilesystem.php
 src/Model/ApplicationImageReference.php
@@ -872,6 +891,8 @@ src/Model/DecideToolProposalRequest.php
 src/Model/DeleteAIAgent200Response.php
 src/Model/DeleteAISession200Response.php
 src/Model/DeleteAgentOverlay200Response.php
+src/Model/DeleteApplicationDatabaseRequest.php
+src/Model/DeleteApplicationDatabaseResponse.php
 src/Model/DeleteAutoMode200Response.php
 src/Model/DeleteBackup200Response.php
 src/Model/DeleteCustomTool200Response.php
@@ -1047,6 +1068,10 @@ src/Model/PostSlackBotMessage201Response.php
 src/Model/PostSlackBotMessageRequest.php
 src/Model/ProjectsDelete409Response.php
 src/Model/ProjectsDelete503Response.php
+src/Model/PromoteApplicationDatabaseResponse.php
+src/Model/PromoteApplicationDatabaseResponseRedeployFailedInner.php
+src/Model/ProvisionApplicationDatabaseAccepted.php
+src/Model/ProvisionApplicationDatabaseRequest.php
 src/Model/PurgeCreate200Response.php
 src/Model/PurgeCreateRequest.php
 src/Model/PurgeOrgResource200Response.php
@@ -1060,6 +1085,9 @@ src/Model/QueryVectorCollection200ResponsePagination.php
 src/Model/QueryVectorCollection200ResponseResultsInner.php
 src/Model/QueryVectorCollectionRequest.php
 src/Model/QueryVectorCollectionRequestFilter.php
+src/Model/ResizeApplicationDatabaseRequest.php
+src/Model/ResizeApplicationDatabaseResponse.php
+src/Model/ResizeApplicationDatabaseResponseChanges.php
 src/Model/ResourceAttachment.php
 src/Model/RestoreDatabase202Response.php
 src/Model/RestoreDatabaseRequest.php
