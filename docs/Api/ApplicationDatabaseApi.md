@@ -81,7 +81,7 @@ try {
 ## `getApplicationDatabase()`
 
 ```php
-getApplicationDatabase($organisation, $application, $instance_id): \QuantClient\Model\ApplicationDatabase
+getApplicationDatabase($organisation, $application, $instance_id): \QuantClient\Model\ApplicationDatabaseInstance
 ```
 
 Get one database of an application
@@ -127,7 +127,7 @@ try {
 
 ### Return type
 
-[**\QuantClient\Model\ApplicationDatabase**](../Model/ApplicationDatabase.md)
+[**\QuantClient\Model\ApplicationDatabaseInstance**](../Model/ApplicationDatabaseInstance.md)
 
 ### Authorization
 

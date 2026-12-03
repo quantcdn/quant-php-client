@@ -15,5 +15,6 @@ Name | Type | Description | Notes
 **spot_configuration** | [**\QuantClient\Model\SpotConfiguration**](SpotConfiguration.md) |  | [optional]
 **environment** | [**\QuantClient\Model\CreateEnvironmentRequestEnvironmentInner[]**](CreateEnvironmentRequestEnvironmentInner.md) | Environment variables to inject | [optional]
 **merge_environment** | **bool** | Whether to merge environment variables with cloned ones (true) or replace them (false). Default: false | [optional]
+**database** | [**\QuantClient\Model\CreateEnvironmentRequestDatabase**](CreateEnvironmentRequestDatabase.md) |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

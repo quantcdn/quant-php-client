@@ -84,9 +84,10 @@ docs/Model/AlertChannelSummary.md
 docs/Model/Application.md
 docs/Model/ApplicationCache.md
 docs/Model/ApplicationDatabase.md
-docs/Model/ApplicationDatabaseEnvironmentCredentialsSecretsInner.md
 docs/Model/ApplicationDatabaseError.md
-docs/Model/ApplicationDatabasePendingModifications.md
+docs/Model/ApplicationDatabaseInstance.md
+docs/Model/ApplicationDatabaseInstanceEnvironmentCredentialsSecretsInner.md
+docs/Model/ApplicationDatabaseInstancePendingModifications.md
 docs/Model/ApplicationDatabases.md
 docs/Model/ApplicationDeploymentInformationInner.md
 docs/Model/ApplicationFilesystem.md
@@ -176,6 +177,8 @@ docs/Model/CreateCustomTool201Response.md
 docs/Model/CreateCustomToolRequest.md
 docs/Model/CreateEnvironment403Response.md
 docs/Model/CreateEnvironmentRequest.md
+docs/Model/CreateEnvironmentRequestDatabase.md
+docs/Model/CreateEnvironmentRequestDatabaseCopyFrom.md
 docs/Model/CreateEnvironmentRequestEnvironmentInner.md
 docs/Model/CreateFilterPolicyRequest.md
 docs/Model/CreateFilterPolicyRequestRulesInner.md
@@ -770,9 +773,10 @@ src/Model/AlertChannelSummary.php
 src/Model/Application.php
 src/Model/ApplicationCache.php
 src/Model/ApplicationDatabase.php
-src/Model/ApplicationDatabaseEnvironmentCredentialsSecretsInner.php
 src/Model/ApplicationDatabaseError.php
-src/Model/ApplicationDatabasePendingModifications.php
+src/Model/ApplicationDatabaseInstance.php
+src/Model/ApplicationDatabaseInstanceEnvironmentCredentialsSecretsInner.php
+src/Model/ApplicationDatabaseInstancePendingModifications.php
 src/Model/ApplicationDatabases.php
 src/Model/ApplicationDeploymentInformationInner.php
 src/Model/ApplicationFilesystem.php
@@ -862,6 +866,8 @@ src/Model/CreateCustomTool201Response.php
 src/Model/CreateCustomToolRequest.php
 src/Model/CreateEnvironment403Response.php
 src/Model/CreateEnvironmentRequest.php
+src/Model/CreateEnvironmentRequestDatabase.php
+src/Model/CreateEnvironmentRequestDatabaseCopyFrom.php
 src/Model/CreateEnvironmentRequestEnvironmentInner.php
 src/Model/CreateFilterPolicyRequest.php
 src/Model/CreateFilterPolicyRequestRulesInner.php
