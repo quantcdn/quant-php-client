@@ -1,4 +1,4 @@
-# # ApplicationDatabasePendingModifications
+# # ApplicationDatabaseInstancePendingModifications
 
 ## Properties
 
