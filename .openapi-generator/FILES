@@ -161,6 +161,7 @@ docs/Model/CrawlersRunRequest.md
 docs/Model/CreateAIAgent201Response.md
 docs/Model/CreateAIAgentRequest.md
 docs/Model/CreateAIAgentRequestMcpServersInner.md
+docs/Model/CreateAIAgentRequestResponseFormat.md
 docs/Model/CreateAISession201Response.md
 docs/Model/CreateAISessionRequest.md
 docs/Model/CreateAISessionRequestInitialMessagesInner.md
@@ -185,6 +186,8 @@ docs/Model/CreateFilterPolicyRequestRulesInner.md
 docs/Model/CreateFilterPolicyRequestRulesInnerMatch.md
 docs/Model/CreateOrchestrationRequest.md
 docs/Model/CreateOrchestrationRequestInputSource.md
+docs/Model/CreateOrchestrationRequestInputSourceItemsInner.md
+docs/Model/CreateOrchestrationRequestRetryPolicy.md
 docs/Model/CreateOrchestrationRequestStopCondition.md
 docs/Model/CreateOrgResourceRequest.md
 docs/Model/CreateOrgResourceRequestConfig.md
@@ -319,6 +322,7 @@ docs/Model/KVLinkToProjectRequest.md
 docs/Model/ListAIAgents200Response.md
 docs/Model/ListAIAgents200ResponseAgentsInner.md
 docs/Model/ListAIAgents200ResponseAgentsInnerMcpServersInner.md
+docs/Model/ListAIAgents200ResponseAgentsInnerResponseFormat.md
 docs/Model/ListAIModels200Response.md
 docs/Model/ListAIModels200ResponseModelsInner.md
 docs/Model/ListAIModels200ResponseModelsInnerCapabilities.md
@@ -343,6 +347,9 @@ docs/Model/ListMcpServers200Response.md
 docs/Model/ListMcpServers200ResponseServersInner.md
 docs/Model/ListOrchestrationBatches200Response.md
 docs/Model/ListOrchestrationBatches200ResponseBatchesInner.md
+docs/Model/ListOrchestrationBatches200ResponseBatchesInnerResultsInner.md
+docs/Model/ListOrchestrationBatches200ResponseBatchesInnerResultsInnerOutcome.md
+docs/Model/ListOrchestrationBatches200ResponseBatchesInnerResultsInnerOutcomeError.md
 docs/Model/ListOrchestrations200Response.md
 docs/Model/ListSkillCollections200Response.md
 docs/Model/ListSkillCollections200ResponseCollectionsInner.md
@@ -850,6 +857,7 @@ src/Model/CrawlersRunRequest.php
 src/Model/CreateAIAgent201Response.php
 src/Model/CreateAIAgentRequest.php
 src/Model/CreateAIAgentRequestMcpServersInner.php
+src/Model/CreateAIAgentRequestResponseFormat.php
 src/Model/CreateAISession201Response.php
 src/Model/CreateAISessionRequest.php
 src/Model/CreateAISessionRequestInitialMessagesInner.php
@@ -874,6 +882,8 @@ src/Model/CreateFilterPolicyRequestRulesInner.php
 src/Model/CreateFilterPolicyRequestRulesInnerMatch.php
 src/Model/CreateOrchestrationRequest.php
 src/Model/CreateOrchestrationRequestInputSource.php
+src/Model/CreateOrchestrationRequestInputSourceItemsInner.php
+src/Model/CreateOrchestrationRequestRetryPolicy.php
 src/Model/CreateOrchestrationRequestStopCondition.php
 src/Model/CreateOrgResourceRequest.php
 src/Model/CreateOrgResourceRequestConfig.php
@@ -1008,6 +1018,7 @@ src/Model/KVLinkToProjectRequest.php
 src/Model/ListAIAgents200Response.php
 src/Model/ListAIAgents200ResponseAgentsInner.php
 src/Model/ListAIAgents200ResponseAgentsInnerMcpServersInner.php
+src/Model/ListAIAgents200ResponseAgentsInnerResponseFormat.php
 src/Model/ListAIModels200Response.php
 src/Model/ListAIModels200ResponseModelsInner.php
 src/Model/ListAIModels200ResponseModelsInnerCapabilities.php
@@ -1032,6 +1043,9 @@ src/Model/ListMcpServers200Response.php
 src/Model/ListMcpServers200ResponseServersInner.php
 src/Model/ListOrchestrationBatches200Response.php
 src/Model/ListOrchestrationBatches200ResponseBatchesInner.php
+src/Model/ListOrchestrationBatches200ResponseBatchesInnerResultsInner.php
+src/Model/ListOrchestrationBatches200ResponseBatchesInnerResultsInnerOutcome.php
+src/Model/ListOrchestrationBatches200ResponseBatchesInnerResultsInnerOutcomeError.php
 src/Model/ListOrchestrations200Response.php
 src/Model/ListSkillCollections200Response.php
 src/Model/ListSkillCollections200ResponseCollectionsInner.php
