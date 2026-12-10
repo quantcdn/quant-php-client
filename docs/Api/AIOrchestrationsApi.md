@@ -85,7 +85,7 @@ createOrchestration($organisation, $create_orchestration_request): object
 
 Create Durable Orchestration
 
-Create a new durable orchestration for batch processing.      *      * **Input Sources:**      * - `static`: Process a fixed list of items      * - `task_query`: Process tasks matching a query      * - `generator`: AI generates items from a prompt      *      * **Stop Conditions:**      * - `all_complete`: Stop when all items processed      * - `max_iterations`: Stop after N iterations      * - `condition`: AI evaluates a prompt to decide      * - `manual`: Run until manually stopped      *      * **Auto-start:**      * By default, the orchestration starts immediately. Set `autoStart: false` to create in pending state.
+Create a new durable orchestration for batch processing.      *      * **Input Sources:**      * - `static`: Process a fixed list of items      * - `task_query`: Process tasks matching a query      * - `generator`: AI generates items from a prompt      *      * **Stop Conditions:**      * - `all_complete`: Stop when all items processed      * - `max_iterations`: Stop after N iterations      * - `condition`: AI evaluates a prompt to decide      * - `manual`: Run until manually stopped      *      * **Auto-start:**      * By default, the orchestration starts immediately. Set `autoStart: false` to create in pending state.      *      * **Item keys:**      * Items may carry an `itemKey` (1-200 characters, letters, digits and `. _ : @ / = + -`, starting with a      * letter or digit, unique per orchestration; default `item-<position>`). It identifies the item in the batch      * results. Poll `GET .../orchestrations/{orchestrationId}` for status and `.../batches` for per-item results.      * The platform's 400 validation errors are returned unchanged.      *      * With failed items the run ends `completed_with_failures`, otherwise `completed`.
 
 ### Example
 
@@ -208,7 +208,7 @@ getOrchestration($organisation, $orchestration_id): object
 
 Get Durable Orchestration
 
-Get orchestration details including status and progress.      *      * **Progress Tracking:**      * - `total`: Total items to process      * - `completed`: Successfully processed      * - `failed`: Failed processing      * - `pending`: Awaiting processing
+Get orchestration details including status and progress.      *      * **Progress Tracking:**      * - `total`: Total items to process      * - `completed`: Successfully processed      * - `failed`: Failed processing      * - `pending`: Awaiting processing      *      * **Status:** `pending`, `running`, `paused`, `completed`, `completed_with_failures`, `failed`, `cancelled`.      * `completed_with_failures` is the end state when the run finished but at least one item failed.
 
 ### Example
 
@@ -265,12 +265,12 @@ try {
 ## `listOrchestrationBatches()`
 
 ```php
-listOrchestrationBatches($organisation, $orchestration_id, $limit, $cursor): \QuantClient\Model\ListOrchestrationBatches200Response
+listOrchestrationBatches($organisation, $orchestration_id, $limit, $start_after, $status, $cursor): \QuantClient\Model\ListOrchestrationBatches200Response
 ```
 
 List Orchestration Batches
 
-Get history of batches processed by this orchestration. Returns paginated batch records with status and item counts.
+Get history of batches processed by this orchestration. Returns paginated batch records with status and item counts, ordered by batch index. Each entry in a batch's `results` carries the item's `itemKey` and `outcome`: `{status: succeeded|failed, output, error: {reason, message}, model, usage}`, with `output` present when `succeeded` and `error` present when `failed`. Poll this endpoint for per-item results. To page through results, pass the `nextToken` from the previous response as `startAfter`; when `nextToken` is absent there are no more pages.
 
 ### Example
 
@@ -291,11 +291,13 @@ $apiInstance = new QuantClient\Api\AIOrchestrationsApi(
 );
 $organisation = 'organisation_example'; // string | The organisation machine name
 $orchestration_id = 'orchestration_id_example'; // string | Orchestration identifier
-$limit = 20; // int | Maximum number of batches to return
-$cursor = 'cursor_example'; // string | Pagination cursor from previous response
+$limit = 25; // int | Maximum number of batches to return
+$start_after = 56; // int | Return batches with a batch index greater than this value. Use the `nextToken` from the previous response.
+$status = failed; // string | Only return batches with this status. The platform does not yet apply `startAfter` to status-filtered queries, so only the first page of a filtered result is reachable.
+$cursor = 'cursor_example'; // string | Deprecated. Any string is accepted. A batch index (digits) is treated as `startAfter`, which wins when both are given. Any other value is ignored: the platform has no opaque cursor.
 
 try {
-    $result = $apiInstance->listOrchestrationBatches($organisation, $orchestration_id, $limit, $cursor);
+    $result = $apiInstance->listOrchestrationBatches($organisation, $orchestration_id, $limit, $start_after, $status, $cursor);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AIOrchestrationsApi->listOrchestrationBatches: ', $e->getMessage(), PHP_EOL;
@@ -308,8 +310,10 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **organisation** | **string**| The organisation machine name | |
 | **orchestration_id** | **string**| Orchestration identifier | |
-| **limit** | **int**| Maximum number of batches to return | [optional] [default to 20] |
-| **cursor** | **string**| Pagination cursor from previous response | [optional] |
+| **limit** | **int**| Maximum number of batches to return | [optional] [default to 25] |
+| **start_after** | **int**| Return batches with a batch index greater than this value. Use the &#x60;nextToken&#x60; from the previous response. | [optional] |
+| **status** | **string**| Only return batches with this status. The platform does not yet apply &#x60;startAfter&#x60; to status-filtered queries, so only the first page of a filtered result is reachable. | [optional] |
+| **cursor** | **string**| Deprecated. Any string is accepted. A batch index (digits) is treated as &#x60;startAfter&#x60;, which wins when both are given. Any other value is ignored: the platform has no opaque cursor. | [optional] |
 
 ### Return type
 
@@ -356,7 +360,7 @@ $apiInstance = new QuantClient\Api\AIOrchestrationsApi(
     $config
 );
 $organisation = 'organisation_example'; // string | The organisation machine name
-$status = 'status_example'; // string | Filter by orchestration status
+$status = 'status_example'; // string | Filter by orchestration status. `completed_with_failures` is the end state when the run finished but at least one item failed.
 $limit = 20; // int | Maximum number of results
 $cursor = 'cursor_example'; // string | Pagination cursor from previous response
 
@@ -373,7 +377,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **organisation** | **string**| The organisation machine name | |
-| **status** | **string**| Filter by orchestration status | [optional] |
+| **status** | **string**| Filter by orchestration status. &#x60;completed_with_failures&#x60; is the end state when the run finished but at least one item failed. | [optional] |
 | **limit** | **int**| Maximum number of results | [optional] [default to 20] |
 | **cursor** | **string**| Pagination cursor from previous response | [optional] |
 

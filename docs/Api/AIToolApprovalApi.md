@@ -16,7 +16,7 @@ decideToolProposal($organisation, $proposal_id, $decide_tool_proposal_request, $
 
 Decide a tool approval proposal
 
-Approves or rejects a tool approval proposal. QuantGov AI-governance organisations only; any other organisation gets 404. Only the QuantCode PKCE token with the `ai:approve` scope may call this. Any other token gets 403 with `This token cannot decide tool approvals.` The upstream status and body are returned unchanged.
+Approves or rejects a tool approval proposal. QuantGov AI-governance organisations only; any other organisation gets 404. Only the QuantCode PKCE token with the `ai:approve` scope may call this. Any other token gets 403 with `This token cannot decide tool approvals.` The caller decides their own proposal, or any proposal of the organisation with the AI approver permission; another proposal is answered as 404. The `session` scope is only for the requester of an interactive proposal (403 otherwise). The upstream status and body are returned unchanged.
 
 ### Example
 
