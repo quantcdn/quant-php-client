@@ -90,6 +90,7 @@ docs/Model/ApplicationDatabaseInstanceEnvironmentCredentialsSecretsInner.md
 docs/Model/ApplicationDatabaseInstancePendingModifications.md
 docs/Model/ApplicationDatabases.md
 docs/Model/ApplicationDeploymentInformationInner.md
+docs/Model/ApplicationEnvironmentsInner.md
 docs/Model/ApplicationFilesystem.md
 docs/Model/ApplicationImageReference.md
 docs/Model/ApplicationMetadataResponse.md
@@ -786,6 +787,7 @@ src/Model/ApplicationDatabaseInstanceEnvironmentCredentialsSecretsInner.php
 src/Model/ApplicationDatabaseInstancePendingModifications.php
 src/Model/ApplicationDatabases.php
 src/Model/ApplicationDeploymentInformationInner.php
+src/Model/ApplicationEnvironmentsInner.php
 src/Model/ApplicationFilesystem.php
 src/Model/ApplicationImageReference.php
 src/Model/ApplicationMetadataResponse.php
